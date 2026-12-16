@@ -3,7 +3,6 @@
 In this page, we solve numerically the optimal control problem presented in the [home page](index.md) for an environment with n = 3 substrates.
 
 ```@example diauxic
-using DifferentialEquations
 using Plots
 using OptimalControl
 using NLPModelsIpopt

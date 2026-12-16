@@ -3,7 +3,8 @@
 In this page, we calibrate the model presented in the [home page](index.md) with experimental data of *E. coli* growing on glucose and lactose[^1], following the case study of [^2]. The model has n = 2 substrates, where s₁ and s₂ represent glucose and lactose, respectively. Instead of solving an optimal control problem, the model is simulated in closed loop with a feedback control law derived from the optimal solutions, and its parameters are fitted to the measurements by least squares.
 
 ```@example calibration
-using DifferentialEquations
+using OrdinaryDiffEq
+using OrdinaryDiffEq: SciMLBase
 using Optim
 using Plots
 using LaTeXStrings
@@ -122,7 +123,7 @@ end
 
 function simulate(θ; m₀ = 0.001, singular_only = false, kwargs...)
     prob = ODEProblem(dynamics!, z₀(m₀), (0.0, θ[1] * t_data[end]), (θ, singular_only))
-    return solve(prob, Tsit5(); reltol = 1e-8, abstol = 1e-12, maxiters = 100_000, verbose = false, kwargs...)
+    return solve(prob, Tsit5(); reltol = 1e-8, abstol = 1e-12, maxiters = 100_000, verbose = DEVerbosity(SciMLLogging.None()), kwargs...)
 end
 nothing # hide
 ```
